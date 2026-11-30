@@ -314,24 +314,19 @@ namespace tutorial_console
         static string language = json[DbName]["language"].GetValue<string>();
         static MyClass saveObj()
         {
-            if (CulcClass == null || CulcClass.getState() == "search")
-                return (SearchCulc = CulcClass ?? Program.initCulcClass());
-            else if (CulcClass.getState() == "edit")
-                return(EditCulc = CulcClass);
-            else //if (CulcClass.getState() == "add")
-                return(AddCulc = CulcClass);
+            return CulcClass.getState() == "search" ? (SearchCulc = CulcClass) : CulcClass.getState() == "edit" ? (EditCulc = CulcClass) : (AddCulc = CulcClass);
         }
         static void Main(string[] args)
         {
             string style = json[DbName]["style"].GetValue<string>();
             List<List<string>> myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
             MyStyle = json[DbName][style].Deserialize<Style>();
+            SearchCulc = Program.initCulcClass();
             do
             {
-
-                if (CulcClass == null && saveObj() == (CulcClass = SearchCulc) ||
-                    number == "add" && CulcClass.getState() != "add" && saveObj() != (CulcClass = (AddCulc ?? Program.initCulcClass())) ||
+                if (CulcClass == null && (CulcClass = SearchCulc) != null||
                     number == "search" && CulcClass.getState() != "search" && saveObj() != (CulcClass = SearchCulc)||
+                    number == "add" && CulcClass.getState() != "add" && saveObj() != (CulcClass = (AddCulc ?? Program.initCulcClass())) ||
                     number == "edit" && CulcClass.getState() != "edit" && EditCulc != null && saveObj() != (CulcClass = EditCulc)||
                     CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First() && saveObj() != (CulcClass = Program.initEdit(SearchCulc.getAddsearch2()))||
                     CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && saveObj() != (CulcClass = Program.initEdit(SearchCulc.getAddsearch2())))
@@ -339,19 +334,6 @@ namespace tutorial_console
                     PrintColorLine(number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
                 
 
-                //if (CulcClass == null && (SearchCulc = MyClass.initCulcClass(json[DbName][language][number])) == (CulcClass = SearchCulc)||
-                //    CulcClass.getState() == "search" && (SearchCulc = CulcClass) == null ||//false
-                //    CulcClass.getState() == "edit" && (EditCulc = CulcClass) == null ||//false
-                //    CulcClass.getState() == "add" && (AddCulc = CulcClass) == null ||//false
-
-                //    number == "add" && (CulcClass = AddCulc?? MyClass.initCulcClass(json[DbName][language][number])) != null ||
-                //    number == "search" && (CulcClass = SearchCulc) != null||
-                //    number == "edit" && EditCulc != null && (CulcClass = EditCulc ?? MyClass.initEdit(json[DbName][language], SearchCulc.getAddsearch2())) != null
-
-                //    || number == "search" || number == "edit" && EditCulc != null)
-                //{
-                //    PrintColorLine(number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
-                //}
                 //make search by total use max min function
                 //show table culc
                 else if (number == "lee" || CulcClass.getState() == "search" && myculc.Exists(x => number.StartsWith("<") && int.TryParse(number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(number.Substring(1)) || number.StartsWith(">") && int.TryParse(number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(number.Substring(1))))
