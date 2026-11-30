@@ -42,6 +42,7 @@
     },
     "english": {
       "search": {
+        "SelectItem": "This item is select",
         "ActiveWindo": "Search is active",
         "ConfiremExit": "Do you want exit app y/n ? ",
         "SuccessfyllyCancel": "Successfully exit app",
