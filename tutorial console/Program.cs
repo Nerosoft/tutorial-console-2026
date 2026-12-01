@@ -317,10 +317,6 @@ namespace tutorial_console
         static string number = "search";
         static string DbName = "admin";
         static string language = json[DbName]["language"].GetValue<string>();
-        //static MyClass saveObj()
-        //{
-        //    return CulcClass == null || CulcClass.getState() == "search" ? (SearchCulc = CulcClass ?? Program.initCulcClass()) : CulcClass.getState() == "edit" ? (EditCulc = CulcClass) : (AddCulc = CulcClass);
-        //}
         static void Main(string[] args)
         {
             string style = json[DbName]["style"].GetValue<string>();
@@ -331,14 +327,7 @@ namespace tutorial_console
             {
                 if (number == CulcClass?.getState() || number == "exit")
                     PrintColorLine(number == "exit" ? CulcClass.getCancelExit() : CulcClass.getActiveWindo(), MyStyle.getMessage());
-                //else if (number == "search" && saveObj() != null && (CulcClass = SearchCulc) != null ||
-                //    number == "add" && saveObj() != null && (CulcClass = (AddCulc ?? Program.initCulcClass())) != null ||
-                //    number == "edit" && EditCulc != null && saveObj() != null && (CulcClass = EditCulc) != null||
-                //    CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First() && saveObj() != null && (CulcClass = Program.initEdit(SearchCulc.getAddsearch2())) == (EditCulc = CulcClass))
-
-                //    PrintColorLine(count == 1?CulcClass.getStartCulc():number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
-                
-                //make firist to init object culc class
+                //make first to init object culc class
                 else if (number == "search" || number == "add" ||
                     number == "edit" && EditCulc != null ||
                     CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First())
