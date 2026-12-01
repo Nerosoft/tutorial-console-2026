@@ -41,7 +41,9 @@
       "ShepDash": "-"
     },
     "english": {
+      "loop": "Count loop do while is",
       "search": {
+        "StartCulc": "Welcome culc app",
         "SelectItem": "This item is select",
         "ActiveWindo": "Search is active",
         "ConfiremExit": "Do you want exit app y/n ? ",
