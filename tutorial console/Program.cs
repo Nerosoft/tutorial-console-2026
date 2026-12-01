@@ -329,12 +329,14 @@ namespace tutorial_console
             var count = 1;
             do
             {
-                if (number == "search" && saveObj() != (CulcClass = SearchCulc) ||
-                    number == "add" && saveObj() != (CulcClass = (AddCulc ?? Program.initCulcClass())) ||
-                    number == "edit" && EditCulc != null && saveObj() != (CulcClass = EditCulc) ||
-                    CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First() && saveObj() != (CulcClass = Program.initEdit(SearchCulc.getAddsearch2())))
+                if (number == CulcClass?.getState())
+                    PrintColorLine(CulcClass.getActiveWindo(), MyStyle.getMessage());
+                else if (number == "search" && saveObj() != null && (CulcClass = SearchCulc) != null ||
+                    number == "add" && saveObj() != null && (CulcClass = (AddCulc ?? Program.initCulcClass())) != null ||
+                    number == "edit" && EditCulc != null && saveObj() != null && (CulcClass = EditCulc) != null||
+                    CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First() && saveObj() != null && (CulcClass = Program.initEdit(SearchCulc.getAddsearch2())) == (EditCulc = CulcClass))
 
-                    PrintColorLine(number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
+                    PrintColorLine(count == 1?CulcClass.getStartCulc():number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
 
                 //if (number == "search" || number == "add" ||
                 //    number == "edit" && EditCulc != null ||
@@ -377,12 +379,12 @@ namespace tutorial_console
                 else if (CulcClass.getOption() == "confirem" && number != "y" && number != "exit")
                 {
                     CulcClass.setOption("operation");
-                    PrintColorLine(CulcClass.getCancelMessage(), MyStyle.getMessage());
+                    PrintColorLine(CulcClass.getState() == "search" && number == "e" && EditCulc.getAddsearch().First() == SearchCulc.getAddsearch().First()? CulcClass.getSelectItem() : CulcClass.getCancelMessage(), MyStyle.getMessage());
                 }
 
                 //make help and edit and test change value and edit == null
-                else if (count == 1 || CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc.getAddsearch().First() == SearchCulc.getFirst() || number == "add" && CulcClass?.getState() == "add" || number == "search" && CulcClass?.getState() == "search" || number == "edit" && CulcClass?.getState() == "edit" || CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") || number == "exit" || number == "clear" || number == "help" || number == "edit" && EditCulc == null || CulcClass.getState() == "edit" && CulcClass.getOption() == "operation" && number == "=" && myculc.Exists(x => x.SequenceEqual(CulcClass.getAddsearch())))
-                    PrintColorLine(count == 1 ? CulcClass.getStartCulc() : CulcClass.getState() == "search" && number == "e" ? CulcClass.getSelectItem() : number == "add" && CulcClass?.getState() == "add" || number == "search" && CulcClass?.getState() == "search" || number == "edit" && CulcClass?.getState() == "edit" ? CulcClass.getActiveWindo() : CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") ? CulcClass.getSearchTableMessage() : number == "exit" ? CulcClass.getCancelExit() : number == "clear" ? CulcClass.getClearMessage() : (number == "help" ? CulcClass.getMessageHelp() : (number == "edit" ? CulcClass.getNullMessage() : CulcClass.getValueChangeMessage())), MyStyle.getMessage());
+                else if (CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") || number == "exit" || number == "clear" || number == "help" || number == "edit" && EditCulc == null || CulcClass.getState() == "edit" && CulcClass.getOption() == "operation" && number == "=" && myculc.Exists(x => x.SequenceEqual(CulcClass.getAddsearch())))
+                    PrintColorLine(CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") ? CulcClass.getSearchTableMessage() : number == "exit" ? CulcClass.getCancelExit() : number == "clear" ? CulcClass.getClearMessage() : (number == "help" ? CulcClass.getMessageHelp() : (number == "edit" ? CulcClass.getNullMessage() : CulcClass.getValueChangeMessage())), MyStyle.getMessage());
 
                 else if (CulcClass.getState() == "search" && number.StartsWith("&") && myculc.Exists(x => x.First() == number.Substring(1)) || CulcClass.getState() != "search" && CulcClass.getOption() == "operation" && number == "=" && CulcClass.getAddsearch().Count >= 5)
                     CulcClass.setOption("confirem");
