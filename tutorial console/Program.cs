@@ -325,7 +325,9 @@ namespace tutorial_console
             var count = 1;
             do
             {
-                if (number == CulcClass?.getState() || number == "exit")
+                if (number == "cl")
+                    Console.Clear();
+                else if (number == CulcClass?.getState() || number == "exit")
                     PrintColorLine(number == "exit" ? CulcClass.getCancelExit() : CulcClass.getActiveWindo(), MyStyle.getMessage());
                 //make first to init object culc class
                 else if (number == "search" || number == "add" ||
@@ -366,7 +368,7 @@ namespace tutorial_console
                 else if (CulcClass.getOption() == "confirem" && number != "y")
                 {
                     CulcClass.setOption("operation");
-                    PrintColorLine(CulcClass.getState() == "search" && number == "e" && EditCulc.getAddsearch().First() == SearchCulc.getAddsearch().First()? CulcClass.getSelectItem() : CulcClass.getCancelMessage(), MyStyle.getMessage());
+                    PrintColorLine(CulcClass.getState() == "search" && number == "e" && EditCulc.getAddsearch().First() == SearchCulc.getAddsearch().First() ? CulcClass.getSelectItem() : CulcClass.getCancelMessage(), MyStyle.getMessage());
                 }
                 //mke print dwone confirem to print cancel confirem if user write clear
                 //make help and edit and test change value and edit == null
