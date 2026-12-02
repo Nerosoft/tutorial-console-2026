@@ -43,6 +43,8 @@
     "english": {
       "loop": "Count loop do while is",
       "search": {
+        "ClearItem": "Successfully clear item form list",
+        "ClearConsole": "Successfully clear console",
         "StartCulc": "Welcome culc app",
         "SelectItem": "This item is select",
         "ActiveWindo": "Search is active",
@@ -79,6 +81,8 @@
         ]
       },
       "add": {
+        "ClearItem": "Successfully clear item form list",
+        "ClearConsole": "Successfully clear console",
         "TitleResultCulc": "Table all result culc",
         "ActiveWindo": "Add is active",
         "ConfiremExit": "Do you want exit app y/n ? ",
@@ -109,6 +113,8 @@
         ]
       },
       "edit": {
+        "ClearItem": "Successfully clear item form list",
+        "ClearConsole": "Successfully clear console",
         "TitleResultCulc": "Table all result culc",
         "ActiveWindo": "Edit is active",
         "ConfiremExit": "Do you want exit app y/n ? ",

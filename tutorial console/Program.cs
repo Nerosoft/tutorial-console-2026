@@ -14,6 +14,8 @@ namespace tutorial_console
     internal class MyClass
     {
         public string SelectItem { get; set; }
+        public string ClearItem { get; set; }
+        public string ClearConsole { get; set; }
         public string StartCulc { get; set; }
         public string ConfiremExit  { get; set; }
         public string ActiveWindo { get; set; }
@@ -46,6 +48,14 @@ namespace tutorial_console
         public string NullTotal { get; set; }
         public List<string> AddSearchculc { get; set; }
 
+        public string getClearItem()
+        {
+            return ClearItem;
+        }
+        public string getClearConsole()
+        {
+            return ClearConsole;
+        }
         public string getStartCulc()
         {
             return StartCulc;
@@ -210,7 +220,7 @@ namespace tutorial_console
 
         public string getFirst()
         {
-            setOption("operation");
+            option = "operation";
             return AddSearchculc.First();
         }
         public string makeId()
@@ -226,6 +236,11 @@ namespace tutorial_console
         public string getTitleTable() 
         {
             return getOption() == "confirem" ? getConfiremMessage() : getTableTitlt();
+        }
+        public void resitOp()
+        {
+            option = option == "number" ? "operation" : "number";
+
         }
     }
     class Style
@@ -325,8 +340,11 @@ namespace tutorial_console
             var count = 1;
             do
             {
-                if (number == "cl")
+                if (number == "cls")
+                {
                     Console.Clear();
+                    PrintColorLine(CulcClass.getClearConsole(), MyStyle.getMessage());
+                }
                 else if (number == CulcClass?.getState() || number == "exit")
                     PrintColorLine(number == "exit" ? CulcClass.getCancelExit() : CulcClass.getActiveWindo(), MyStyle.getMessage());
                 //make first to init object culc class
@@ -377,9 +395,15 @@ namespace tutorial_console
 
                 else if (CulcClass.getState() == "search" && number.StartsWith("&") && myculc.Exists(x => x.First() == number.Substring(1)) || CulcClass.getState() != "search" && CulcClass.getOption() == "operation" && number == "=" && CulcClass.getAddsearch().Count >= 5)
                     CulcClass.setOption("confirem");
+                else if (number == "clear2" && CulcClass.getAddsearch().Count >= 3)
+                {
+                    CulcClass.resitOp();
+                    CulcClass.getAddsearch().RemoveAt(CulcClass.getAddsearch().Count - 2);
+                    PrintColorLine(CulcClass.getClearItem(), MyStyle.getMessage());
+                }
                 else
                 {
-                    CulcClass.setOption(CulcClass.getOption() == "number" ? "operation" : "number");
+                    CulcClass.resitOp();
                     CulcClass.getAddsearch().Insert(CulcClass.getAddsearch().Count - 1, number);
                     try
                     {
@@ -399,7 +423,6 @@ namespace tutorial_console
 
             PrintColorLine($"{json[DbName][language]["loop"].GetValue<string>()} {count}\n{CulcClass.getSuccessfyllyCancel()}", MyStyle.getMessage());
         }
-
         public static MyClass initEdit(List<string> list)
         {
             var instance = json[DbName][language]["edit"].Deserialize<MyClass>();
