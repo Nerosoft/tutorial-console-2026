@@ -42,7 +42,22 @@
     },
     "english": {
       "loop": "Count loop do while is",
+      "clearconsol": "cls",
+      "exitapp": "exit",
+      "acceptexit": "y",
+      "acceptedit": "e",
+      "acceptdelete": "d",
+      "showtable": "lee",
+      "minvalue": "<",
+      "maxvalue": ">",
+      "clearlist": "clear",
+      "undo": "undo",
+      "help": "help",
+      "equal": "=",
+      "selectitem": "&",
       "search": {
+        "agree": "y",
+        "keynav": "search",
         "ClearItem": "Successfully clear item form list",
         "ClearConsole": "Successfully clear console",
         "StartCulc": "Welcome culc app",
@@ -57,7 +72,6 @@
         "Empty": "empty",
         "Id": "ID",
         "option": "number",
-        "state": "search",
         "HelpMessage": "Help message:- welcome in search screen",
         "TableTitlt": "Value:- search table",
         "ConfiremMessage": "Confirem:- table search",
@@ -81,6 +95,8 @@
         ]
       },
       "add": {
+        "agree": "y",
+        "keynav": "add",
         "ClearItem": "Successfully clear item form list",
         "ClearConsole": "Successfully clear console",
         "TitleResultCulc": "Table all result culc",
@@ -94,7 +110,6 @@
         "Empty": "empty",
         "Id": "ID",
         "option": "number",
-        "state": "add",
         "HelpMessage": "Help message:- welcome in add screen",
         "TableTitlt": "Value:- Add table",
         "ConfiremMessage": "Confirem:- table add",
@@ -113,6 +128,8 @@
         ]
       },
       "edit": {
+        "agree": "y",
+        "keynav": "edit",
         "ClearItem": "Successfully clear item form list",
         "ClearConsole": "Successfully clear console",
         "TitleResultCulc": "Table all result culc",
@@ -126,7 +143,6 @@
         "Empty": "empty",
         "Id": "ID",
         "option": "operation",
-        "state": "edit",
         "HelpMessage": "Help message:- welcome in edit screen",
         "TableTitlt": "Value:- Edit table",
         "ConfiremMessage": "Confirem:- table edit",
@@ -139,11 +155,7 @@
         "NullMessage": "Edit null value please select value",
         "AgreeConfiremMessage": "Do you aggree edit Y/N? ",
         "ValueChangeMessage": "No change value",
-        "NullTotal": "??",
-        "AddSearchculc": [
-          "??",
-          "??"
-        ]
+        "NullTotal": "??"
       }
     }
   }

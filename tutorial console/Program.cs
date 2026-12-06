@@ -13,6 +13,8 @@ namespace tutorial_console
     //make ToLower().StartsWith("y")
     internal class MyClass
     {
+        public string agree { get; set; }
+        public string keynav { get; set; }
         public string SelectItem { get; set; }
         public string ClearItem { get; set; }
         public string ClearConsole { get; set; }
@@ -29,7 +31,7 @@ namespace tutorial_console
         public string HelpMessage { get; set; }
         public string TableTitlt { get; set; }
         public string option { get; set; }
-        public string state { get; set; }
+        //public string state { get; set; }
         public string ConfiremMessage { get; set; }
         public string TitleResultCulc { get; set; }
         public string NavMessage { get; set; }
@@ -48,6 +50,19 @@ namespace tutorial_console
         public string NullTotal { get; set; }
         public List<string> AddSearchculc { get; set; }
 
+        public bool ClearList()
+        {
+            AddSearchculc = null;
+            return true;
+        }
+        public string getAgree()
+        {
+            return agree;
+        }
+        public string getKeyNav()
+        {
+            return keynav;
+        }
         public string getClearItem()
         {
             return ClearItem;
@@ -108,7 +123,6 @@ namespace tutorial_console
         {
             return AgreeConfiremMessage;
         }
-
         public string getSuccessfullyMessage()
         {
             return SuccessfullyMessage;
@@ -117,7 +131,6 @@ namespace tutorial_console
         {
             return DeleteMessage;
         }
-      
         public string getCancelMessage()
         {
             return CancelMessage;
@@ -178,9 +191,9 @@ namespace tutorial_console
         {
             return FoundCulcMessage;
         }
-        public string getClearMessage()
+        public string getClearMessage(string keyNav)
         {
-            resetCulc();
+            resetCulc(keyNav);
             return ClearMessage;
         }
         public List<string> getAddsearch()
@@ -195,10 +208,10 @@ namespace tutorial_console
         {
             option = myOption;
         }
-        public bool resetCulc()
+        public bool resetCulc(string keyNav = null)
         {
             option = "number";
-            string id = state == "edit"?AddSearchculc.First():NullTotal;
+            string id = keynav == keyNav? AddSearchculc.First():NullTotal;
             AddSearchculc.Clear(); 
             AddSearchculc.Add(id);
             AddSearchculc.Add(NullTotal);
@@ -209,15 +222,6 @@ namespace tutorial_console
             AddSearchculc = culc;
             return AddSearchculc;
         }
-        public void setState(string state)
-        {
-            this.state = state;
-        }
-        public string getState()
-        {
-            return this.state;
-        }
-
         public string getFirst()
         {
             option = "operation";
@@ -240,7 +244,6 @@ namespace tutorial_console
         public void resitOp()
         {
             option = option == "number" ? "operation" : "number";
-
         }
     }
     class Style
@@ -323,130 +326,146 @@ namespace tutorial_console
     }
     internal class Program
     {
-        static MyClass SearchCulc;
-        static MyClass AddCulc;
-        static MyClass EditCulc;
-        static MyClass CulcClass;
-        static Style MyStyle;
         static JsonNode json = JsonNode.Parse(File.ReadAllText("data.json"));
-        static string number = "search";
+        public MyClass CulcClass;
         static string DbName = "admin";
-        static string language = json[DbName]["language"].GetValue<string>();
+        public List<List<string>> myculc;
+        public Style MyStyle;
+        public string clearconsol { get; set; }
+        public string exitapp { get; set; }
+        public string acceptexit { get; set; }
+        public string acceptedit { get; set; }
+        public string acceptdelete { get; set; }
+        public string showtable { get; set; }
+        public string minvalue { get; set; }
+        public string maxvalue { get; set; }
+        public string clearlist { get; set; }
+        public string undo { get; set; }
+        public string help { get; set; }
+        public string equal { get; set; }
+        public string selectitem { get; set; }
+        public MyClass search { get; set; }
+        public MyClass add { get; set; }
+        public MyClass edit { get; set; }
+        public string loop { get; set; }
+        public string number;
+        public int count;
+        public Program()
+        {
+            number = "start app";
+            count = 1;
+            MyStyle = json[DbName][json[DbName]["style"].GetValue<string>()].Deserialize<Style>();
+            myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
+        }
         static void Main(string[] args)
         {
-            string style = json[DbName]["style"].GetValue<string>();
-            List<List<string>> myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
-            MyStyle = json[DbName][style].Deserialize<Style>();
-            var count = 1;
+            Program prog = json[DbName][json[DbName]["language"].GetValue<string>()].Deserialize<Program>();
             do
-            {
-                if (number == "cls")
+              {
+                if (prog.number == "start app")
+                {
+                    prog.CulcClass = prog.search;
+                    prog.PrintColorLine(prog.CulcClass.getStartCulc(), prog.MyStyle.getNav());
+                }
+                else if (prog.number == prog.clearconsol)
                 {
                     Console.Clear();
-                    PrintColorLine(CulcClass.getClearConsole(), MyStyle.getMessage());
+                    prog.PrintColorLine(prog.CulcClass.getClearConsole(), prog.MyStyle.getMessage());
                 }
-                else if (number == CulcClass?.getState() || number == "exit")
-                    PrintColorLine(number == "exit" ? CulcClass.getCancelExit() : CulcClass.getActiveWindo(), MyStyle.getMessage());
+                else if (prog.number == prog.CulcClass.keynav || prog.number == prog.exitapp)
+                    prog.PrintColorLine(prog.number == prog.exitapp ? prog.CulcClass.getCancelExit() : prog.CulcClass.getActiveWindo(), prog.MyStyle.getMessage());
                 //make first to init object culc class
-                else if (number == "search" || number == "add" ||
-                    number == "edit" && EditCulc != null ||
-                    CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number == "e" && EditCulc?.getAddsearch().First() != SearchCulc.getAddsearch().First())
+                else if (prog.number == prog.search.keynav ||
+                    prog.number == prog.add.keynav ||
+                        prog.number == prog.edit.keynav && prog.edit.getAddsearch() != null ||
+                    prog.CulcClass.getOption() == "confirem" && prog.CulcClass.keynav == prog.search.keynav && prog.number == prog.acceptedit && prog.edit.getAddsearch()?.First() != prog.search.getAddsearch().First())
                 {
-                    if (CulcClass == null || CulcClass.getState() == "search")
+                    if (prog.CulcClass.keynav == prog.search.keynav)
                     {
-                        SearchCulc = CulcClass ?? Program.initCulcClass();
-                        if (number == "e")
-                            EditCulc = Program.initEdit(SearchCulc.getAddsearch2());
+                        prog.search = prog.CulcClass;
+                        if (prog.number == prog.acceptedit)
+                            prog.edit.setCulc(prog.search.getAddsearch2());
                     }
-                    else if (CulcClass.getState() == "edit")
-                        EditCulc = CulcClass;
-                    else
-                        AddCulc = CulcClass;
-                    CulcClass = number == "search" ? SearchCulc : number == "add" ? (AddCulc ?? Program.initCulcClass()) : EditCulc;
-                    PrintColorLine(count == 1 ? CulcClass.getStartCulc() : number == "e" ? SearchCulc.getSuccessfullyMessage() : CulcClass.getNavMessage(), number == "e" ? MyStyle.getMessage() : MyStyle.getNav());
+                    else if (prog.CulcClass.keynav == prog.edit.keynav)
+                        prog.edit = prog.CulcClass;
+                    else //if(prog.CulcClass.getState() == prog.add.keynav)
+                        prog.add = prog.CulcClass;
+
+                    prog.CulcClass = prog.number == prog.search.keynav ? prog.search : prog.number == prog.add.keynav ? prog.add : prog.edit;
+                    prog.PrintColorLine(prog.number == prog.acceptedit ? prog.search.getSuccessfullyMessage() : prog.CulcClass.getNavMessage(), prog.number == prog.acceptedit ? prog.MyStyle.getMessage() : prog.MyStyle.getNav());
                 }
-                else if (CulcClass.getOption() == "confirem" && number == "d" && EditCulc != null && EditCulc.getAddsearch().First() == CulcClass.getAddsearch().First() && json[DbName]["culc"].AsObject().Remove(CulcClass.getAddsearch2().First()) && (EditCulc = null) == null ||
-                    CulcClass.getOption() == "confirem" && number == "d" && json[DbName]["culc"].AsObject().Remove(CulcClass.getAddsearch2().First()) ||
-                    CulcClass.getOption() == "confirem" && number == "y" && CulcClass.getState() == "add" && (json[DbName]["culc"].AsObject()[CulcClass.makeId()] = JsonSerializer.SerializeToNode(CulcClass.getAddsearch2().Skip(1))) != null ||
-                    CulcClass.getOption() == "confirem" && number == "y" && CulcClass.getState() == "edit" && CulcClass.getAddsearch().First() == SearchCulc.getAddsearch().First() && SearchCulc.resetCulc() && (json[DbName]["culc"].AsObject()[CulcClass.getFirst()] = JsonSerializer.SerializeToNode(CulcClass.getAddsearch().Skip(1))) != null ||
-                    CulcClass.getOption() == "confirem" && number == "y" && CulcClass.getState() == "edit" && (json[DbName]["culc"].AsObject()[CulcClass.getFirst()] = JsonSerializer.SerializeToNode(CulcClass.getAddsearch().Skip(1))) != null)
+                else if (prog.CulcClass.getOption() == "confirem" && prog.number == prog.acceptdelete && prog.edit.getAddsearch() != null && prog.edit.getAddsearch().First() == prog.CulcClass.getAddsearch().First() && json[DbName]["culc"].AsObject().Remove(prog.CulcClass.getAddsearch2().First()) && prog.edit.ClearList() ||
+                    prog.CulcClass.getOption() == "confirem" && prog.number == prog.acceptdelete && json[DbName]["culc"].AsObject().Remove(prog.CulcClass.getAddsearch2().First()) ||
+                    prog.CulcClass.getOption() == "confirem" && prog.number == prog.CulcClass.getAgree() && prog.CulcClass.keynav == prog.add.keynav && (json[DbName]["culc"].AsObject()[prog.CulcClass.makeId()] = JsonSerializer.SerializeToNode(prog.CulcClass.getAddsearch2().Skip(1))) != null ||
+                    prog.CulcClass.getOption() == "confirem" && prog.number == prog.CulcClass.getAgree() && prog.CulcClass.keynav == prog.edit.keynav && prog.CulcClass.getAddsearch().First() == prog.search.getAddsearch().First() && prog.search.resetCulc() && (json[DbName]["culc"].AsObject()[prog.CulcClass.getFirst()] = JsonSerializer.SerializeToNode(prog.CulcClass.getAddsearch().Skip(1))) != null ||
+                    prog.CulcClass.getOption() == "confirem" && prog.number == prog.CulcClass.getAgree() && prog.CulcClass.keynav == prog.edit.keynav && (json[DbName]["culc"].AsObject()[prog.CulcClass.getFirst()] = JsonSerializer.SerializeToNode(prog.CulcClass.getAddsearch().Skip(1))) != null)
 
                 {
-                    PrintColorLine(number == "d" ? CulcClass.getDeleteMessage() : CulcClass.getSuccessfullyMessage(), MyStyle.getMessage());
+                    prog.PrintColorLine(prog.number == prog.acceptdelete ? prog.CulcClass.getDeleteMessage() : prog.CulcClass.getSuccessfullyMessage(), prog.MyStyle.getMessage());
                     File.WriteAllText("data.json", json.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
                     json = JsonNode.Parse(File.ReadAllText("data.json"));
-                    myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
-                    showTable(myculc, CulcClass.getTitleResultCulc());
+                    prog.myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
+                    prog.showTable(prog.myculc, prog.CulcClass.getTitleResultCulc());
                 }
-                //make search by total use max min function
-                //show table culc
-                else if (number == "lee" || CulcClass.getState() == "search" && myculc.Exists(x => number.StartsWith("<") && int.TryParse(number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(number.Substring(1)) || number.StartsWith(">") && int.TryParse(number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(number.Substring(1))))
-                    showTable(number == "lee" ? myculc : (myculc.FindAll(x => number.StartsWith("<") && int.TryParse(number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(number.Substring(1)) || number.StartsWith(">") && int.TryParse(number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(number.Substring(1))).ToList()), number == "lee" ? CulcClass.getTitleResultCulc() : (number.StartsWith("<") ? CulcClass.getMinimizeMessage() : CulcClass.getMaximizeMessage()));
+                //    //make search by total use max min function
+                //    //show table culc
+                else if (prog.number == prog.showtable || prog.CulcClass.keynav == prog.search.keynav && prog.myculc.Exists(x => prog.number.StartsWith(prog.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))))
+                    prog.showTable(prog.number == prog.showtable ? prog.myculc : (prog.myculc.FindAll(x => prog.number.StartsWith(prog.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))).ToList()), prog.number == prog.showtable ? prog.CulcClass.getTitleResultCulc() : (prog.number.StartsWith(prog.minvalue) ? prog.CulcClass.getMinimizeMessage() : prog.CulcClass.getMaximizeMessage()));
 
-                else if (CulcClass.getOption() == "confirem" && number != "y")
+                else if (prog.CulcClass.getOption() == "confirem" && prog.number != prog.CulcClass.getAgree())
                 {
-                    CulcClass.setOption("operation");
-                    PrintColorLine(CulcClass.getState() == "search" && number == "e" && EditCulc.getAddsearch().First() == SearchCulc.getAddsearch().First() ? CulcClass.getSelectItem() : CulcClass.getCancelMessage(), MyStyle.getMessage());
+                    prog.CulcClass.setOption("operation");
+                    prog.PrintColorLine(prog.CulcClass.keynav == prog.search.keynav && prog.number == prog.acceptedit && prog.edit.getAddsearch().First() == prog.search.getAddsearch().First() ? prog.CulcClass.getSelectItem() : prog.CulcClass.getCancelMessage(), prog.MyStyle.getMessage());
                 }
-                //mke print dwone confirem to print cancel confirem if user write clear
-                //make help and edit and test change value and edit == null
-                else if (CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") || number == "clear" || number == "help" || number == "edit" && EditCulc == null || CulcClass.getState() == "edit" && CulcClass.getOption() == "operation" && number == "=" && myculc.Exists(x => x.SequenceEqual(CulcClass.getAddsearch())))
-                    PrintColorLine(CulcClass.getState() == "search" && number.StartsWith("<") || CulcClass.getState() == "search" && number.StartsWith(">") ? CulcClass.getSearchTableMessage() : number == "clear" ? CulcClass.getClearMessage() : (number == "help" ? CulcClass.getMessageHelp() : (number == "edit" ? CulcClass.getNullMessage() : CulcClass.getValueChangeMessage())), MyStyle.getMessage());
+                //    //mke print dwone confirem to print cancel confirem if user write clear
+                //    //make help and edit and test change value and edit == null
+                else if (prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.minvalue) || prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.maxvalue) || prog.number == prog.clearlist || prog.number == prog.help || prog.number == prog.edit.keynav && prog.edit.getAddsearch() == null || prog.CulcClass.keynav == prog.edit.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.myculc.Exists(x => x.SequenceEqual(prog.CulcClass.getAddsearch())))
+                    prog.PrintColorLine(prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.minvalue) || prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.maxvalue) ? prog.CulcClass.getSearchTableMessage() : prog.number == prog.clearlist ? prog.CulcClass.getClearMessage(prog.CulcClass.keynav) : (prog.number == prog.help ? prog.CulcClass.getMessageHelp() : (prog.number == prog.edit.keynav ? prog.CulcClass.getNullMessage() : prog.CulcClass.getValueChangeMessage())), prog.MyStyle.getMessage());
 
-                else if (CulcClass.getState() == "search" && number.StartsWith("&") && myculc.Exists(x => x.First() == number.Substring(1)) || CulcClass.getState() != "search" && CulcClass.getOption() == "operation" && number == "=" && CulcClass.getAddsearch().Count >= 5)
-                    CulcClass.setOption("confirem");
-                else if (number == "clear2" && CulcClass.getAddsearch().Count >= 3)
+                else if (prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.selectitem) && prog.myculc.Exists(x => x.First() == prog.number.Substring(1)) || prog.CulcClass.keynav != prog.search.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.CulcClass.getAddsearch().Count >= 5)
+                    prog.CulcClass.setOption("confirem");
+                else if (prog.number == prog.undo && prog.CulcClass.getAddsearch().Count >= 3)
                 {
-                    CulcClass.resitOp();
-                    CulcClass.getAddsearch().RemoveAt(CulcClass.getAddsearch().Count - 2);
-                    PrintColorLine(CulcClass.getClearItem(), MyStyle.getMessage());
+                    prog.CulcClass.resitOp();
+                    prog.CulcClass.getAddsearch().RemoveAt(prog.CulcClass.getAddsearch().Count - 2);
+                    prog.PrintColorLine(prog.CulcClass.getClearItem(), prog.MyStyle.getMessage());
                 }
                 else
                 {
-                    CulcClass.resitOp();
-                    CulcClass.getAddsearch().Insert(CulcClass.getAddsearch().Count - 1, number);
+                    prog.CulcClass.resitOp();
+                    prog.CulcClass.getAddsearch().Insert(prog.CulcClass.getAddsearch().Count - 1, prog.number);
                     try
                     {
-                        CulcClass.getAddsearch()[CulcClass.getAddsearch().Count - 1] = CulcClass.getState() == "search" || CulcClass.getAddsearch().Count == 3 || CulcClass.getOption() == "number" ? CulcClass.getNullTotal() : new DataTable().Compute(CulcClass.getAddsearch().GetRange(1, CulcClass.getAddsearch().Count - 2).Aggregate((a, b) => a + b), null).ToString();
+                        prog.CulcClass.getAddsearch()[prog.CulcClass.getAddsearch().Count - 1] = prog.CulcClass.keynav == prog.search.keynav || prog.CulcClass.getAddsearch().Count == 3 || prog.CulcClass.getOption() == "number" ? prog.CulcClass.getNullTotal() : new DataTable().Compute(prog.CulcClass.getAddsearch().GetRange(1, prog.CulcClass.getAddsearch().Count - 2).Aggregate((a, b) => a + b), null).ToString();
                     }
                     catch { }
-                    if (CulcClass.getState() == "search" && myculc.Exists(x => CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, CulcClass.getAddsearch().Count - 2).SequenceEqual(CulcClass.getAddsearch().GetRange(1, CulcClass.getAddsearch().Count - 2))))
-                        showTable(myculc.FindAll(x => CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, CulcClass.getAddsearch().Count - 2).SequenceEqual(CulcClass.getAddsearch().GetRange(1, CulcClass.getAddsearch().Count - 2))), CulcClass.getFoundCulcMessage());
-                    else if (CulcClass.getState() == "search")
-                        PrintColorLine(CulcClass.getSearchTableMessage(), MyStyle.getMessage());
+                    if (prog.CulcClass.keynav == prog.search.keynav && prog.myculc.Exists(x => prog.CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, prog.CulcClass.getAddsearch().Count - 2).SequenceEqual(prog.CulcClass.getAddsearch().GetRange(1, prog.CulcClass.getAddsearch().Count - 2))))
+                        prog.showTable(prog.myculc.FindAll(x => prog.CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, prog.CulcClass.getAddsearch().Count - 2).SequenceEqual(prog.CulcClass.getAddsearch().GetRange(1, prog.CulcClass.getAddsearch().Count - 2))), prog.CulcClass.getFoundCulcMessage());
+                    else if (prog.CulcClass.keynav == prog.search.keynav)
+                        prog.PrintColorLine(prog.CulcClass.getSearchTableMessage(), prog.MyStyle.getMessage());
                 }
 
-                showTable(CulcClass.getOption() == "confirem" && CulcClass.getState() == "search" && number.StartsWith("&") ? CulcClass.setCulc(myculc.Find(x => x.First() == number.Substring(1)).ToList()) : CulcClass.getAddsearch(), CulcClass.getTitleTable());
-                PrintColor(CulcClass.getLabel(), CulcClass.getOption() == "confirem" ? MyStyle.getConfirem() : (CulcClass.getOption() == "operation" ? MyStyle.getValue() : MyStyle.getOperator()));
-                count++;
-            } while ((number = Console.ReadLine()) != "exit" || PrintColor(CulcClass.getConfiremExit(), MyStyle.getConfirem()) && Console.ReadLine().ToLower() != "y");
+                prog.showTable(prog.CulcClass.getOption() == "confirem" && prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.selectitem) ? prog.CulcClass.setCulc(prog.myculc.Find(x => x.First() == prog.number.Substring(1)).ToList()) : prog.CulcClass.getAddsearch(), prog.CulcClass.getTitleTable());
+                prog.PrintColor(prog.CulcClass.getLabel(), prog.CulcClass.getOption() == "confirem" ? prog.MyStyle.getConfirem() : (prog.CulcClass.getOption() == "operation" ? prog.MyStyle.getValue() : prog.MyStyle.getOperator()));
+                prog.count++;
+            } while ((prog.number = Console.ReadLine()) != prog.exitapp || prog.PrintColor(prog.CulcClass.getConfiremExit(), prog.MyStyle.getConfirem()) && Console.ReadLine().ToLower() != prog.acceptexit);
+            prog.PrintColorLine($"{prog.loop} {prog.count}\n{prog.CulcClass.getSuccessfyllyCancel()}", prog.MyStyle.getMessage());
 
-            PrintColorLine($"{json[DbName][language]["loop"].GetValue<string>()} {count}\n{CulcClass.getSuccessfyllyCancel()}", MyStyle.getMessage());
         }
-        public static MyClass initEdit(List<string> list)
-        {
-            var instance = json[DbName][language]["edit"].Deserialize<MyClass>();
-            instance.setCulc(list);
-            return instance;
-        }
-        public static MyClass initCulcClass()
-        {
-            return json[DbName][language][number].Deserialize<MyClass>();
-        }
-        static bool PrintColor(string message, ConsoleColor color)
+        bool PrintColor(string message, ConsoleColor color)
         {
             Console.ForegroundColor = color;
             Console.Write(message);
             Console.ResetColor();
             return true;
         }
-        static void PrintColorLine(string message, ConsoleColor color)
+        void PrintColorLine(string message, ConsoleColor color)
         {
             Console.ForegroundColor = color;
             Console.WriteLine(message);
             Console.ResetColor();
         }
-        static void showTable<T>(T culc2, string title)
+        public void showTable<T>(T culc2, string title)
         {
             List<List<string>> culc = new List<List<string>> {
                 new List<string> { CulcClass.getId(), CulcClass.getTotal() },
@@ -476,7 +495,7 @@ namespace tutorial_console
                 displayLine(lineSize, MyStyle.getTable(), MyStyle.getTable(), MyStyle.getShepSlash());
             }
         }
-        static void displayLine(int count, ConsoleColor color1, ConsoleColor color2, string title) 
+        public void displayLine(int count, ConsoleColor color1, ConsoleColor color2, string title) 
         {
             PrintColorLine(title, color1);
             for (int x = -1; x < count; x++)
