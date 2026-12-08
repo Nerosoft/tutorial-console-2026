@@ -26,6 +26,12 @@
         "+",
         "1",
         "203"
+      ],
+      "55b": [
+        "1",
+        "+",
+        "1",
+        "2"
       ]
     },
     "mystyle": {
@@ -66,7 +72,9 @@
         "minvalue": "<",
         "maxvalue": ">",
         "MinimizeMessage": "Minimize:- Found value table",
-        "MaximizeMessage": "MaximizeM:- Found value table"
+        "MaximizeMessage": "MaximizeM:- Found value table",
+        "valueequalMessage": "Equals:- Found value table",
+        "valueequal": "$"
       },
       "search": {
         "acceptedit": "e",

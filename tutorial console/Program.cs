@@ -280,6 +280,8 @@ namespace tutorial_console
         public string maxvalue { get; set; }
         public string MinimizeMessage { get; set; }
         public string MaximizeMessage { get; set; }
+        public string valueequalMessage { get; set; }
+         public string valueequal { get; set; }
     }
     internal class Program : IJsonOnDeserialized
     {
@@ -366,8 +368,8 @@ namespace tutorial_console
                 }
                 //    //make search by total use max min function
                 //    //show table culc
-                else if (prog.number == prog.table.showtable || Regex.IsMatch(prog.number, @"^[<>]") && prog.myculc.Exists(x => prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))))
-                    prog.showTable(prog.number == prog.table.showtable ? prog.myculc : (prog.myculc.FindAll(x => prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))).ToList()), prog.number == prog.table.showtable ? prog.table.TitleResultCulc : (prog.number.StartsWith(prog.table.minvalue) ? prog.table.MinimizeMessage : prog.table.MaximizeMessage));
+                else if (prog.number == prog.table.showtable || Regex.IsMatch(prog.number, @"^[<>$]") && prog.myculc.Exists(x => prog.number.StartsWith(prog.table.valueequal) && int.TryParse(prog.number.Substring(1), out int vaabl) && int.TryParse(x.Last(), out int valab) && valab == int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))))
+                    prog.showTable(prog.number == prog.table.showtable ? prog.myculc : (prog.myculc.FindAll(x => prog.number.StartsWith(prog.table.valueequal) && int.TryParse(prog.number.Substring(1), out int vaabl) && int.TryParse(x.Last(), out int valab) && valab == int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))).ToList()), prog.number == prog.table.showtable ? prog.table.TitleResultCulc : (prog.number.StartsWith(prog.table.valueequal)?prog.table.valueequalMessage:prog.number.StartsWith(prog.table.minvalue) ? prog.table.MinimizeMessage : prog.table.MaximizeMessage));
 
                 else if (prog.CulcClass.getOption() == "confirem" && prog.number != prog.CulcClass.getAgree())
                 {
@@ -376,8 +378,8 @@ namespace tutorial_console
                 }
                 //    //mke print dwone confirem to print cancel confirem if user write clear
                 //    //make help and edit and test change value and edit == null
-                else if (Regex.IsMatch(prog.number, @"^[<>]") || prog.number == prog.clearlist || prog.number == prog.help || prog.number == prog.edit.keynav && prog.edit.getAddsearch() == null || prog.CulcClass.keynav == prog.edit.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.myculc.Exists(x => x.SequenceEqual(prog.CulcClass.getAddsearch())))
-                    prog.PrintColorLine(Regex.IsMatch(prog.number, @"^[<>]") ? prog.table.SearchTableMessage : prog.number == prog.clearlist ? prog.CulcClass.getClearMessage(prog.CulcClass.keynav) : (prog.number == prog.help ? prog.CulcClass.getMessageHelp() : (prog.number == prog.edit.keynav ? prog.NullMessage : prog.CulcClass.getValueChangeMessage())), prog.MyStyle.getMessage());
+                else if (Regex.IsMatch(prog.number, @"^[<>$]") || prog.number == prog.clearlist || prog.number == prog.help || prog.number == prog.edit.keynav && prog.edit.getAddsearch() == null || prog.CulcClass.keynav == prog.edit.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.myculc.Exists(x => x.SequenceEqual(prog.CulcClass.getAddsearch())))
+                    prog.PrintColorLine(Regex.IsMatch(prog.number, @"^[<>$]") ? prog.table.SearchTableMessage : prog.number == prog.clearlist ? prog.CulcClass.getClearMessage(prog.CulcClass.keynav) : (prog.number == prog.help ? prog.CulcClass.getMessageHelp() : (prog.number == prog.edit.keynav ? prog.NullMessage : prog.CulcClass.getValueChangeMessage())), prog.MyStyle.getMessage());
 
                 else if (prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.search.selectitem) && prog.myculc.Exists(x => x.First() == prog.number.Substring(1)) || prog.CulcClass.keynav != prog.search.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.CulcClass.getAddsearch().Count >= 5)
                     prog.CulcClass.setOption("confirem");
