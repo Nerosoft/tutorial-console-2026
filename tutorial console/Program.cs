@@ -266,6 +266,21 @@ namespace tutorial_console
             
         }
     }
+
+    internal class table
+    {
+        public string Empty { get; set; }
+        public string Colume { get; set; }
+        public string Total { get; set; }
+        public string Id { get; set; }
+        public string TitleResultCulc { get; set; }
+        public string SearchTableMessage { get; set; }
+        public string showtable { get; set; }
+        public string minvalue { get; set; }
+        public string maxvalue { get; set; }
+        public string MinimizeMessage { get; set; }
+        public string MaximizeMessage { get; set; }
+    }
     internal class Program : IJsonOnDeserialized
     {
         static JsonNode json = JsonNode.Parse(File.ReadAllText("data.json"));
@@ -277,11 +292,6 @@ namespace tutorial_console
         public string ClearConsole { get; set; }
         public string exitapp { get; set; }
         public string acceptexit { get; set; }
-        public string showtable { get; set; }
-        public string minvalue { get; set; }
-        public string maxvalue { get; set; }
-        public string MinimizeMessage { get; set; }
-        public string MaximizeMessage { get; set; }
         public string clearlist { get; set; }
         public string undo { get; set; }
         public string help { get; set; }
@@ -289,14 +299,9 @@ namespace tutorial_console
         public string SuccessfyllyCancel { get; set; }
         public string CancelExit { get; set; }
         public string ConfiremExit { get; set; }
-        public string TitleResultCulc { get; set; }
-        public string SearchTableMessage { get; set; }
         public string NullMessage { get; set; }
-        public string Empty { get; set; }
-        public string Colume { get; set; }
-        public string Total { get; set; }
-        public string Id { get; set; }
         public string StartCulc { get; set; }
+        public table table { get; set; }
         public MyClass search { get; set; }
         public MyClass add { get; set; }
         public MyClass edit { get; set; }
@@ -357,12 +362,12 @@ namespace tutorial_console
                     File.WriteAllText("data.json", json.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
                     json = JsonNode.Parse(File.ReadAllText("data.json"));
                     prog.myculc = json[DbName]["culc"].AsObject().Select(x => x.Value.Deserialize<List<string>>().Prepend(x.Key).ToList()).ToList();
-                    prog.showTable(prog.myculc, prog.TitleResultCulc);
+                    prog.showTable(prog.myculc, prog.table.TitleResultCulc);
                 }
                 //    //make search by total use max min function
                 //    //show table culc
-                else if (prog.number == prog.showtable || Regex.IsMatch(prog.number, @"^[<>]") && prog.myculc.Exists(x => prog.number.StartsWith(prog.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))))
-                    prog.showTable(prog.number == prog.showtable ? prog.myculc : (prog.myculc.FindAll(x => prog.number.StartsWith(prog.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))).ToList()), prog.number == prog.showtable ? prog.TitleResultCulc : (prog.number.StartsWith(prog.minvalue) ? prog.MinimizeMessage : prog.MaximizeMessage));
+                else if (prog.number == prog.table.showtable || Regex.IsMatch(prog.number, @"^[<>]") && prog.myculc.Exists(x => prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))))
+                    prog.showTable(prog.number == prog.table.showtable ? prog.myculc : (prog.myculc.FindAll(x => prog.number.StartsWith(prog.table.minvalue) && int.TryParse(prog.number.Substring(1), out int val) && int.TryParse(x.Last(), out int val2) && val2 < int.Parse(prog.number.Substring(1)) || prog.number.StartsWith(prog.table.maxvalue) && int.TryParse(prog.number.Substring(1), out int val3) && int.TryParse(x.Last(), out int val4) && val4 > int.Parse(prog.number.Substring(1))).ToList()), prog.number == prog.table.showtable ? prog.table.TitleResultCulc : (prog.number.StartsWith(prog.table.minvalue) ? prog.table.MinimizeMessage : prog.table.MaximizeMessage));
 
                 else if (prog.CulcClass.getOption() == "confirem" && prog.number != prog.CulcClass.getAgree())
                 {
@@ -372,7 +377,7 @@ namespace tutorial_console
                 //    //mke print dwone confirem to print cancel confirem if user write clear
                 //    //make help and edit and test change value and edit == null
                 else if (Regex.IsMatch(prog.number, @"^[<>]") || prog.number == prog.clearlist || prog.number == prog.help || prog.number == prog.edit.keynav && prog.edit.getAddsearch() == null || prog.CulcClass.keynav == prog.edit.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.myculc.Exists(x => x.SequenceEqual(prog.CulcClass.getAddsearch())))
-                    prog.PrintColorLine(Regex.IsMatch(prog.number, @"^[<>]") ? prog.SearchTableMessage : prog.number == prog.clearlist ? prog.CulcClass.getClearMessage(prog.CulcClass.keynav) : (prog.number == prog.help ? prog.CulcClass.getMessageHelp() : (prog.number == prog.edit.keynav ? prog.NullMessage : prog.CulcClass.getValueChangeMessage())), prog.MyStyle.getMessage());
+                    prog.PrintColorLine(Regex.IsMatch(prog.number, @"^[<>]") ? prog.table.SearchTableMessage : prog.number == prog.clearlist ? prog.CulcClass.getClearMessage(prog.CulcClass.keynav) : (prog.number == prog.help ? prog.CulcClass.getMessageHelp() : (prog.number == prog.edit.keynav ? prog.NullMessage : prog.CulcClass.getValueChangeMessage())), prog.MyStyle.getMessage());
 
                 else if (prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.search.selectitem) && prog.myculc.Exists(x => x.First() == prog.number.Substring(1)) || prog.CulcClass.keynav != prog.search.keynav && prog.CulcClass.getOption() == "operation" && prog.number == prog.equal && prog.CulcClass.getAddsearch().Count >= 5)
                     prog.CulcClass.setOption("confirem");
@@ -394,7 +399,7 @@ namespace tutorial_console
                     if (prog.CulcClass.keynav == prog.search.keynav && prog.myculc.Exists(x => prog.CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, prog.CulcClass.getAddsearch().Count - 2).SequenceEqual(prog.CulcClass.getAddsearch().GetRange(1, prog.CulcClass.getAddsearch().Count - 2))))
                         prog.showTable(prog.myculc.FindAll(x => prog.CulcClass.getAddsearch().Count <= x.Count && x.GetRange(1, prog.CulcClass.getAddsearch().Count - 2).SequenceEqual(prog.CulcClass.getAddsearch().GetRange(1, prog.CulcClass.getAddsearch().Count - 2))), prog.CulcClass.getFoundCulcMessage());
                     else if (prog.CulcClass.keynav == prog.search.keynav)
-                        prog.PrintColorLine(prog.SearchTableMessage, prog.MyStyle.getMessage());
+                        prog.PrintColorLine(prog.table.SearchTableMessage, prog.MyStyle.getMessage());
                 }
 
                 prog.showTable(prog.CulcClass.getOption() == "confirem" && prog.CulcClass.keynav == prog.search.keynav && prog.number.StartsWith(prog.search.selectitem) ? prog.CulcClass.setCulc(prog.myculc.Find(x => x.First() == prog.number.Substring(1)).ToList()) : prog.CulcClass.getAddsearch(), prog.CulcClass.getTitleTable());
@@ -420,19 +425,19 @@ namespace tutorial_console
         public void showTable<T>(T culc2, string title)
         {
             List<List<string>> culc = new List<List<string>> {
-                new List<string> { Id, Total },
+                new List<string> { table.Id, table.Total },
             };
             if (typeof(T) == typeof(List<string>))
                 culc.Add(((List<string>)(object)culc2).ToList());
             else
                 culc.AddRange(((List<List<string>>)(object)culc2).Select(x=>x.ToList()));
             int count = culc.Max(num => num.Count),
-                word = Math.Max(Math.Max(Colume.Length, Empty.Length), culc.SelectMany(x => x).Max(x => x.Length)),
+                word = Math.Max(Math.Max(table.Colume.Length, table.Empty.Length), culc.SelectMany(x => x).Max(x => x.Length)),
                 lineSize = ((word * count) + count);
             displayLine(lineSize, MyStyle.getTitleTable(), MyStyle.getTable(), title);
             for (int v = 0; v < culc.Count; v++)
             {
-                culc[v].InsertRange(culc[v].Count - 1, Enumerable.Repeat(v == 0 ? Colume : Empty, count - culc[v].Count));
+                culc[v].InsertRange(culc[v].Count - 1, Enumerable.Repeat(v == 0 ?table.Colume : table.Empty, count - culc[v].Count));
                 for (int i = 0; i < count; i++)
                 {
                     if (culc[v][i].Length < word)
